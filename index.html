@@ -177,8 +177,8 @@ function drawCard(){const v=VERSES[state.vi],cv=$('#cv');ctx=cv.getContext('2d')
  ctx.textAlign='center';
  ctx.fillStyle='#dbe7f5';ctx.font='500 42px "Seoul Hangang"';ctx.fillText('2  0  2  7',W/2,332);
  ctx.fillStyle='#ffffff';ctx.font='800 120px "Seoul Hangang"';ctx.fillText('약속의 말씀',W/2,468);
- const maxW=643;let fs=46;let lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"');
- while(lines.length*(fs*1.72)>840 && fs>30){fs-=2;lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"')}
+ const maxW=760;let fs=60;let lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"');
+ while(lines.length*(fs*1.72)>880 && fs>38){fs-=2;lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"')}
  ctx.fillStyle='#ffffff';ctx.font='600 '+fs+'px "Seoul Hangang"';
  const ty=640+fs;
  lines.forEach((l,i)=>ctx.fillText(l,W/2,ty+i*fs*1.72));
