@@ -146,7 +146,7 @@ let state=null; try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e)
 function show(id){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);var b=$('#bk');if(b)b.classList.toggle('on',id!=='#s1')}
 function nav(id){show(id);try{history.pushState({s:id},'')}catch(e){}}
 window.addEventListener('popstate',e=>{show((e.state&&e.state.s)||'#s1')});
-document.addEventListener('DOMContentLoaded',()=>{$('#bk').onclick=()=>history.back()});
+document.addEventListener('DOMContentLoaded',()=>{$('#bk').onclick=()=>{show('#s1');try{history.pushState({s:'#s1'},'')}catch(e){}}});
 function fillCard(st){const v=VERSES[st.vi];$('#cNm').textContent=st.name+' 님께 주신 말씀';$('#cTx').textContent=v.text;
  const t=v.text.length;$('#cTx').style.fontSize=(t>150?'13px':t>110?'14px':t>80?'15px':'16.5px');
  $('#cRf').textContent=v.ref;$('#cBl').textContent='"'+v.bless+'"'}
@@ -204,7 +204,7 @@ if(navigator.share){$('#shareBtn').style.display='';$('#shareBtn').onclick=async
 // hidden reset: tap footer text 7 times
 let taps=0,tt=null;$('#resetZone').addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);
  if(taps>=7){taps=0;if(confirm('처음부터 다시 하시겠습니까? (관리용)')){localStorage.removeItem(KEY);location.reload()}}});
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
+if('serviceWorker' in navigator){addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});reg.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update()});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!sessionStorage.getItem('swr')){sessionStorage.setItem('swr','1');location.reload()}had=true})}catch(e){}})}
 </script>
 </body>
 </html>
