@@ -150,8 +150,8 @@ document.addEventListener('DOMContentLoaded',()=>{$('#bk').onclick=()=>{show('#s
 function fillCard(st){const v=VERSES[st.vi];$('#cNm').textContent=st.name+' 님께 주신 말씀';$('#cTx').textContent=v.text;
  const t=v.text.length;$('#cTx').style.fontSize=(t>150?'13px':t>110?'14px':t>80?'15px':'16.5px');
  $('#cRf').textContent=v.ref;$('#cBl').textContent='"'+v.bless+'"'}
-// resume: already drawn this year
-if(state && typeof state.vi==='number' && VERSES[state.vi]){fillCard(state);show('#s4');try{history.replaceState({s:'#s4'},'')}catch(e){}requestAnimationFrame(()=>setTimeout(()=>$('#flip').classList.add('go'),250));$('#doneHint').style.display='block'}
+// launch always shows the intro; prefill the saved name if already drawn
+if(state && state.name){document.addEventListener('DOMContentLoaded',()=>{$('#nameIn').value=state.name})}
 $('#goPick').onclick=()=>{if(state && typeof state.vi==='number' && VERSES[state.vi]){fillCard(state);nav('#s4');$('#flip').classList.add('go');$('#doneHint').style.display='block';return}
  const n=$('#nameIn').value.trim();if(!n){$('#nameIn').focus();return}state={name:n};$('#pickName').textContent=n;buildFan();nav('#s3')};
 $('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#goPick').click()});
