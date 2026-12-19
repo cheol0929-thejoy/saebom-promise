@@ -177,21 +177,17 @@ function drawCard(){const v=VERSES[state.vi],cv=$('#cv');ctx=cv.getContext('2d')
  ctx.textAlign='center';
  ctx.fillStyle='#dbe7f5';ctx.font='500 42px "Seoul Hangang"';ctx.fillText('2  0  2  7',W/2,332);
  ctx.fillStyle='#ffffff';ctx.font='800 120px "Seoul Hangang"';ctx.fillText('약속의 말씀',W/2,468);
- ctx.fillStyle='#c6d8ee';ctx.font='500 46px "Seoul Hangang"';ctx.fillText(state.name+' 님께 주신 말씀',W/2,620);
  const maxW=643;let fs=46;let lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"');
- while(lines.length*(fs*1.9)>600 && fs>30){fs-=2;lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"')}
+ while(lines.length*(fs*1.72)>840 && fs>30){fs-=2;lines=wrap(v.text,maxW,'600 '+fs+'px "Seoul Hangang"')}
  ctx.fillStyle='#ffffff';ctx.font='600 '+fs+'px "Seoul Hangang"';
- const bh=lines.length*(fs*1.9), ty=800+(620-bh)/2+fs;
- lines.forEach((l,i)=>ctx.fillText(l,W/2,ty+i*fs*1.9));
- const ry=1480;
+ const ty=640+fs;
+ lines.forEach((l,i)=>ctx.fillText(l,W/2,ty+i*fs*1.72));
+ const ry=ty+(lines.length-1)*fs*1.72+150;
  ctx.fillStyle='#ffffff';ctx.font='700 52px "Seoul Hangang"';ctx.fillText(v.ref,W/2,ry);
  const rw=ctx.measureText(v.ref).width;
  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(W/2-rw/2-110,ry-17);ctx.lineTo(W/2-rw/2-40,ry-17);ctx.moveTo(W/2+rw/2+40,ry-17);ctx.lineTo(W/2+rw/2+110,ry-17);ctx.stroke();
- const bl=wrap('"'+v.bless+'"',maxW,'500 40px "Seoul Hangang"');ctx.fillStyle='#c6d8ee';ctx.font='500 40px "Seoul Hangang"';
- bl.forEach((l,i)=>ctx.fillText(l,W/2,1590+i*62));
  const lg=$('#logoImg');const lw=300,lh=lw*197/585;try{ctx.drawImage(lg,W/2-lw/2,1718,lw,lh)}catch(e){}
- ctx.fillStyle='rgba(219,231,245,.55)';ctx.font='400 26px "Seoul Hangang"';ctx.fillText('성경: 개역개정 · 글꼴: 서울한강체',W/2,1876);
  return cv}
 async function ensureFonts(){try{await document.fonts.load('800 108px "Seoul Hangang"');await document.fonts.load('600 46px "Seoul Hangang"')}catch(e){}}
 $('#saveBtn').onclick=async()=>{await ensureFonts();const cv=drawCard();
