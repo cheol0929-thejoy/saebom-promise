@@ -83,10 +83,13 @@ body{font-family:"Seoul Hangang","Apple SD Gothic Neo","Malgun Gothic",sans-seri
 @keyframes glow{0%,100%{box-shadow:0 0 26px rgba(216,180,92,.14)}50%{box-shadow:0 0 44px rgba(216,180,92,.34)}}
 .hint{margin-top:18px;font-size:12.5px;color:var(--dim);text-align:center;line-height:1.8}
 canvas{display:none}
+.bk{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+.bk.on{display:flex}
 </style>
 </head>
 <body>
 <div id="bg"></div>
+<button class="bk" id="bk" aria-label="뒤로가기">&#8592;</button>
 <div class="wrap">
 
 <section class="scene on" id="s1">
@@ -140,13 +143,17 @@ const VERSES = [{"ref":"여호수아 1:9","abbr":"수 1:9","theme":"용기","ble
 const YEAR=2027, KEY='saebom-promise-'+YEAR;
 const $=s=>document.querySelector(s);
 let state=null; try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-function show(id){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);var b=$('#bk');if(b)b.classList.toggle('on',id!=='#s1')}
+function nav(id){show(id);try{history.pushState({s:id},'')}catch(e){}}
+window.addEventListener('popstate',e=>{show((e.state&&e.state.s)||'#s1')});
+document.addEventListener('DOMContentLoaded',()=>{$('#bk').onclick=()=>history.back()});
 function fillCard(st){const v=VERSES[st.vi];$('#cNm').textContent=st.name+' 님께 주신 말씀';$('#cTx').textContent=v.text;
  const t=v.text.length;$('#cTx').style.fontSize=(t>150?'13px':t>110?'14px':t>80?'15px':'16.5px');
  $('#cRf').textContent=v.ref;$('#cBl').textContent='"'+v.bless+'"'}
 // resume: already drawn this year
-if(state && typeof state.vi==='number' && VERSES[state.vi]){fillCard(state);show('#s4');requestAnimationFrame(()=>setTimeout(()=>$('#flip').classList.add('go'),250));$('#doneHint').style.display='block'}
-$('#goPick').onclick=()=>{const n=$('#nameIn').value.trim();if(!n){$('#nameIn').focus();return}state={name:n};$('#pickName').textContent=n;buildFan();show('#s3')};
+if(state && typeof state.vi==='number' && VERSES[state.vi]){fillCard(state);show('#s4');try{history.replaceState({s:'#s4'},'')}catch(e){}requestAnimationFrame(()=>setTimeout(()=>$('#flip').classList.add('go'),250));$('#doneHint').style.display='block'}
+$('#goPick').onclick=()=>{if(state && typeof state.vi==='number' && VERSES[state.vi]){fillCard(state);nav('#s4');$('#flip').classList.add('go');$('#doneHint').style.display='block';return}
+ const n=$('#nameIn').value.trim();if(!n){$('#nameIn').focus();return}state={name:n};$('#pickName').textContent=n;buildFan();nav('#s3')};
 $('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#goPick').click()});
 function buildFan(){const fan=$('#fan');fan.innerHTML='';const N=7;
  for(let i=0;i<N;i++){const c=document.createElement('div');c.className='pcard';c.innerHTML='<div class="mk">✦</div>';
@@ -159,7 +166,7 @@ function pick(c,fan){if(state.vi!==undefined)return;
  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
  c.classList.add('sel');[...fan.children].forEach(x=>{if(x!==c)x.classList.add('out')});
  c.style.transform='translateX(0) rotate(0deg) scale(1.6)';
- setTimeout(()=>{fillCard(state);show('#s4');requestAnimationFrame(()=>setTimeout(()=>$('#flip').classList.add('go'),350));setTimeout(()=>$('#doneHint').style.display='block',1600)},650)}
+ setTimeout(()=>{fillCard(state);nav('#s4');requestAnimationFrame(()=>setTimeout(()=>$('#flip').classList.add('go'),350));setTimeout(()=>$('#doneHint').style.display='block',1600)},650)}
 // 그림 저장 (1080x1920)
 function roundRect(x,y,w,h,r){const c=ctx;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 let ctx;
